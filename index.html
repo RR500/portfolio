@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ogino Riku Portfolio</title>
+    <meta name="description" content="荻野陸のポートフォリオ。Logic Proを用いたバンドサウンド・電子音楽・アンビエントミュージックの楽曲制作。">
+    <meta property="og:title" content="Ogino Riku Portfolio">
+    <meta property="og:description" content="荻野陸のポートフォリオ。Logic Proを用いたバンドサウンド・電子音楽・アンビエントミュージックの楽曲制作。">
+    <meta property="og:type" content="website">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Syncopate:wght@700&family=Noto+Sans+JP:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --sub-text: #888888;
+            --border-color: #eeeeee;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ページ内のジャンプ位置調整 */
+        #hero,
+        #about,
+        #works,
+        #contact {
+            scroll-margin-top: 0px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', 'Zen Kaku Gothic New', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* CURSOR */
+        #cursor {
+            width: 10px;
+            height: 10px;
+            background: #000;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.08s linear;
+        }
+
+        /* HEADER */
+        header {
+            padding: 40px 60px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            font-weight: 700;
+            color: var(--text-color);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2rem, 8vw, 5.5rem);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            margin-left: -4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .hero-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            align-items: flex-end;
+            text-align: right;
+        }
+
+        .hero-nav-item {
+            font-family: 'Syncopate', sans-serif;
+            font-size: calc(0.75rem + 12px);
+            letter-spacing: 0.25em;
+            color: var(--text-color);
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s;
+        }
+
+        .hero-nav-item::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--text-color);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .hero-nav-item:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* LABEL */
+        .profile-label {
+            font-family: 'Syncopate', sans-serif;
+            font-size: calc(0.6rem + 7px);
+            letter-spacing: 0.3em;
+            border-bottom: 1px solid var(--text-color);
+            padding-bottom: 8px;
+            width: fit-content;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ABOUT */
+        .about {
+            min-height: 100vh;
+            padding: 90px 10% 120px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .profile-name-bio {
+            font-size: calc(1.2rem + 13px);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .bio-text {
+            max-width: 900px;
+            font-size: 1.2rem;
+            line-height: 2.2;
+            text-align: justify;
+            text-indent: 1em;
+        }
+
+        /* WORKS SECTION */
+        .works-section {
+            border-top: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        /* 各楽曲ブロックの余白と線を120pxに完全統一 */
+        .work-block {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 10%;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .work-block.first-track {
+            padding-top: 100px;
+            justify-content: flex-start;
+        }
+
+        /* 背景透かし画像 (不透明度 0.5 & 上端グラデーション) */
+        .work-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease;
+            pointer-events: none;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 15%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%);
+        }
+
+        .work-block.active .work-bg-image {
+            opacity: 0.5;
+        }
+
+        .work-header {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: baseline;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .work-num {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.75rem;
+            color: var(--sub-text);
+        }
+
+        .work-title {
+            font-size: calc(clamp(1.8rem, 5vw, 4rem) + 3px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .work-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 80px;
+            width: 100%;
+        }
+
+        .work-desc {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            line-height: 2.2;
+            max-width: 500px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        }
+
+        .work-desc strong {
+            color: var(--text-color);
+            display: block;
+            margin-bottom: 15px;
+            font-size: calc(0.65rem + 7px);
+            font-family: 'Syncopate', sans-serif;
+            letter-spacing: 0.2em;
+        }
+
+        /* PLAYER */
+        .player-ui {
+            margin-top: 10px;
+        }
+
+        .play-btn {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: #ffffff;
+            color: #000000;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .play-btn.is-playing {
+            background: #000000 !important;
+            color: #ffffff !important;
+            border-color: #000000 !important;
+        }
+
+        .seek-container {
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .seek-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 2px;
+            background: #f0f0f0;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .seek-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            background: #000000;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .seek-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            background: #000000;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* CONTACT SECTION - 3曲目と同じ余白感覚になるように調整 */
+        .contact-section {
+            min-height: 100vh;
+            padding: 120px 10%;
+            /* 3曲目のpadding-bottom(120px)と同じ感覚に */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-top: none;
+            /* 前のセクションの下線を使うので削除 */
+        }
+
+        .contact-link {
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--text-color);
+            text-decoration: none;
+            margin-top: 10px;
+            letter-spacing: 0.02em;
+            position: relative;
+            padding-bottom: 4px;
+            width: fit-content;
+            transition: color 0.3s;
+        }
+
+        .contact-link::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0.5px;
+            background-color: var(--text-color);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--sub-text);
+        }
+
+        .contact-link:hover::after {
+            background-color: var(--sub-text);
+        }
+
+        footer {
+            padding: 120px 60px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.6rem;
+            color: var(--sub-text);
+            letter-spacing: 0.3em;
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.5s cubic-bezier(0.23, 1, 0.32, 1),
+                transform 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        @media (hover: none) {
+            #cursor { display: none; }
+        }
+
+        /* TIME DISPLAY */
+        .time-display {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            color: var(--sub-text);
+            margin-top: 12px;
+            display: block;
+        }
+
+        /* CONTACT spacing */
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 30px;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 40px;
+            }
+
+            .hero-nav {
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .about,
+            .contact-section {
+                padding: 100px 10%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cursor"></div>
+
+    <header class="reveal">
+        <a href="#hero" class="logo">Portfolio</a>
+        <div class="logo">Ogino Riku</div>
+    </header>
+
+    <main>
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title reveal delay-1">PORTFOLIO</h1>
+            <div class="hero-nav reveal delay-2">
+                <a href="#about" class="hero-nav-item">PROFILE</a>
+                <a href="#works" class="hero-nav-item">WORKS</a>
+                <a href="#contact" class="hero-nav-item">CONTACT</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about reveal" id="about">
+        <div class="profile-label">PROFILE</div>
+        <div class="profile-name-bio">荻野陸</div>
+        <div class="bio-text">
+            2003年生まれ。4歳からピアノを始め、約10年間継続して学ぶ。その後、小学生の頃には友人とバンドを組むなど、幼い頃から自然と音楽に親しんできた。
+            <br>高校1年生でDTMに出会い、現在に至るまで8年間にわたり、Logic
+            Proというソフトウェアを用いた楽曲制作を継続している。主にバンドサウンドを軸とした楽曲制作を行う一方で、シンセサイザーを用いた電子音楽やアンビエントミュージックの制作も得意としている。
+            <br>また、TOEIC750点を取得しており、英語は日常的な接客業務や、日本語を母語としない方とのコミュニケーション、海外の情報収集などに活用している。日常会話レベルであれば問題なく対応可能である。
+            <br>加えて、大学の哲学科で養った洞察力を生かした楽曲制作を心がけている。
+        </div>
+    </section>
+
+    <div class="works-section" id="works">
+
+        <!-- WORK 01 -->
+        <div class="work-block reveal first-track">
+            <div class="work-bg-image" style="background-image: url('in your dream.JPG');"></div>
+            <div class="profile-label reveal" style="margin-bottom: 40px;">WORKS</div>
+            <div class="work-header">
+                <span class="work-num">01</span>
+                <h2 class="work-title">in your dream</h2>
+            </div>
+            <div class="work-grid">
+                <div class="work-desc">
+                    <strong>DESCRIPTION</strong>自分の中で新たなアプローチを模索する中で、自動音声によるポエトリーリーディングを取り入れました。読み上げられている文章は、AIによって生成された意味を持たない言葉の羅列です。<br>
+
+                    制作にあたっては、Radioheadの楽曲 Kid A を参考に、左右に分かれた3拍子と4拍子のシンセサイザーを重ねることでポリリズムを形成し、楽曲全体に独特の不安定さと浮遊感を持たせました。<br>
+
+                    また、ポエトリーリーディングにはディレイやトレモロ、Soundtoys社のプラグイン Crystallizer
+                    などを使用し、声が空間に溶け込んでいくようなサウンドを作っています。これらの演出によって、ゆめうつつのような感覚を表現しました。<br>
+
+                    最終的に楽曲は冒頭と同様のシンプルな編成へ戻る構成となっており、静かに終わりへ向かっていく感覚を意識しています。
+                </div>
+                <div class="player-ui">
+                    <audio class="audio-obj" src="https://pub-f853d6e0de2043458d1362a45f58f2ed.r2.dev/in%20your%20dream.mp3" preload="none"></audio>
+                    <button class="play-btn" aria-label="in your dream を再生">PLAY</button>
+                    <div class="seek-container"><input type="range" class="seek-slider" min="0" value="0" step="0.01" aria-label="シークバー">
+                    </div>
+                    <span class="time-display">0:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- WORK 02 -->
+        <div class="work-block reveal">
+            <div class="work-bg-image" style="background-image: url('Playground.JPG');"></div>
+            <div class="work-header">
+                <span class="work-num">02</span>
+                <h2 class="work-title">Playground</h2>
+            </div>
+            <div class="work-grid">
+                <div class="work-desc">
+                    <strong>DESCRIPTION</strong>音響的な演出を通して、曖昧な記憶や郷愁を表現したく制作しました。子供時代に公園で遊び回り、家へ帰る時間だと気づいた瞬間の、懐かしさと寂しさをイメージしています。<br>
+
+                    冒頭では、逆再生した音からエレクトリックピアノ単体のフレーズへ繋がる構成にすることで、徐々に景色へ入り込んでいくような没入感を意識しました。<br>
+
+                    また、楽曲内で鳴る「プワーン」と徐々に大きくなる音には、ショッピングモールのトイレで鳴っていた音をスマートフォンで録音し、加工したものを使用しています。<br>
+
+                    メインで鳴っている歪んだシンセサイザーには、アナログシンセサイザーをモデリングした音源を使用し、さらにディストーションを加えることで、空間全体を埋める役割を持たせました。<br>
+
+                    メインの旋律を奏でるエレクトリックピアノは、曲を通して同じフレーズを繰り返し続けることで、楽曲全体の軸として機能しています。
+                </div>
+                <div class="player-ui">
+                    <audio class="audio-obj" src="https://pub-f853d6e0de2043458d1362a45f58f2ed.r2.dev/Playground.mp3" preload="none"></audio>
+                    <button class="play-btn" aria-label="Playground を再生">PLAY</button>
+                    <div class="seek-container"><input type="range" class="seek-slider" min="0" value="0" step="0.01" aria-label="シークバー">
+                    </div>
+                    <span class="time-display">0:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- WORK 03 -->
+        <div class="work-block reveal">
+            <div class="work-bg-image" style="background-image: url('夜.JPG');"></div>
+            <div class="work-header">
+                <span class="work-num">03</span>
+                <h2 class="work-title">夜</h2>
+            </div>
+            <div class="work-grid">
+                <div class="work-desc">
+                    <strong>DESCRIPTION</strong>静かな夜の空気と、感情が徐々に解放されていく感覚を表現したく制作しました。人気の少ない夜道を歩きながら、少しずつ思考や感情が広がっていく場面をイメージしています。また、自身の楽曲「朝」と対になる存在として制作しており、歌詞の世界観もリンクしています。<br>
+
+                    イントロでは、クリーントーンのギターにエコーやディレイを加えることで揺らぎのある音像を作り、夜の静けさを表現しました。さらに、空白を活かしたフレーズ構成にすることで、余白のある空気感を意識しています。<br>
+
+                    構成面では、ブリッジミュートから最後のサビへ展開していく流れを重視しており、サビではディストーションを加えることで、それまでの静けさから一転した解放感と没入感を演出しています。序盤から終盤にかけて徐々にギターサウンドの厚みを増していくことで、楽曲全体のダイナミズムを構築しました。
+                </div>
+                <div class="player-ui">
+                    <audio class="audio-obj" src="https://pub-f853d6e0de2043458d1362a45f58f2ed.r2.dev/%E5%A4%9C.wav%20new%20mix%20.mp3" preload="none"></audio>
+                    <button class="play-btn" aria-label="夜 を再生">PLAY</button>
+                    <div class="seek-container"><input type="range" class="seek-slider" min="0" value="0" step="0.01" aria-label="シークバー">
+                    </div>
+                    <span class="time-display">0:00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="contact-section reveal" id="contact">
+        <div class="profile-label">CONTACT</div>
+        <div class="contact-content">
+            <a href="mailto:riku01272017@gmail.com" class="contact-link">riku01272017@gmail.com</a>
+            <a href="https://soundcloud.com/ehaya" target="_blank" class="contact-link">SoundCloud</a>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        <div class="reveal">Ogino Riku 2026</div>
+        <div class="reveal">PORTFOLIO</div>
+    </footer>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        const reveal = () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 50) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', reveal);
+        reveal();
+
+        function formatTime(sec) {
+            if (isNaN(sec)) return '--:--';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        const players = document.querySelectorAll('.player-ui');
+        players.forEach(player => {
+            const audio = player.querySelector('.audio-obj');
+            const btn = player.querySelector('.play-btn');
+            const slider = player.querySelector('.seek-slider');
+            const timeDisplay = player.querySelector('.time-display');
+
+            btn.addEventListener('click', () => {
+                const isCurrentlyPlaying = btn.classList.contains('is-playing');
+                if (isCurrentlyPlaying) {
+                    audio.pause();
+                    btn.textContent = 'PLAY';
+                    btn.classList.remove('is-playing');
+                } else {
+                    players.forEach(p => {
+                        const otherAudio = p.querySelector('.audio-obj');
+                        const otherBtn = p.querySelector('.play-btn');
+                        otherAudio.pause();
+                        otherBtn.textContent = 'PLAY';
+                        otherBtn.classList.remove('is-playing');
+                    });
+                    audio.play();
+                    btn.textContent = 'STOP';
+                    btn.classList.add('is-playing');
+                }
+            });
+
+            let isSeeking = false;
+
+            audio.addEventListener('timeupdate', () => {
+                if (!isNaN(audio.duration) && !isSeeking) {
+                    slider.max = audio.duration;
+                    slider.value = audio.currentTime;
+                    timeDisplay.textContent = formatTime(audio.currentTime);
+                }
+            });
+
+            audio.addEventListener('loadedmetadata', () => {
+                slider.max = audio.duration;
+                timeDisplay.textContent = '0:00';
+            });
+
+            slider.addEventListener('pointerdown', () => { isSeeking = true; });
+            slider.addEventListener('pointerup', () => {
+                audio.currentTime = slider.value;
+                timeDisplay.textContent = formatTime(audio.currentTime);
+                isSeeking = false;
+            });
+
+            audio.addEventListener('ended', () => {
+                btn.textContent = 'PLAY';
+                btn.classList.remove('is-playing');
+                slider.value = 0;
+                timeDisplay.textContent = '0:00';
+            });
+        });
+    </script>
+</body>
+
+</html>
